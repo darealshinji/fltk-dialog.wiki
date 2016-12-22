@@ -1,3 +1,5 @@
+# fltk-dialog
+
 fltk-dialog is meant to start dialog windows from a shell script.
 This can be used to make user interaction easier.
 
