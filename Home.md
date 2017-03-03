@@ -82,7 +82,7 @@ then
 fi
 ```
 
-If required, a third button which will return 2 if clicked can be added with `--alt-label=TEXT`:
+If required a third button, which will return 2 if clicked, can be added with `--alt-label=TEXT`:
 ``` bash
 fltk-dialog --question \
   --title="Continue" \
@@ -155,10 +155,82 @@ fi
 ## --password
 
 Same as `--entry`, but instead of the entered characters only dots will be visible.
-Use this wisely. The commands `gksudo` or `kdesudo` are preferred if you need a
-graphical sudo password entering form.
+Use this wisely. It's better to use `gksudo` or `kdesudo` if you need a graphical sudo password entering form.
 
 
 ## --progress
 
 To do.
+
+
+## --calendar
+
+Displays a calendar form and returns the selected date.
+The default format for the returned date is Y-M-D.
+
+
+## --date
+
+A simple dialog to select a date. Default format for the returned date is Y-M-D.
+
+
+## --color
+
+Color selection dialog. Returns the selected color in 4 different formats, separated by a pipe (`|`) symbol:
+`RGB (range 0.000-1.000)|RGB (range 0-255)|HTML hex|HSV`
+
+As an example, here is the output when selecting _blue_:
+`0.000 0.000 1.000|0 0 255|#000ff|4.000 1.000 1.000`
+
+
+## --scale
+
+This will display a horizontal slider with a default range of 0-100.
+On "OK" the selected value will be returned.
+
+
+## --checklist
+
+Create a multiple choice selection list. Items for the list are separated with a pipe (`|`) symbol.
+Pressing "OK" it will return a pipe separated list with the labels `TRUE` for selected items and `FALSE` for items that weren't selected.
+
+For example:
+creating a list of fruits with `--checklist="Apple|Banana|Cherry|Orange"` and picking _Apple_ and _Cherry_ will return `TRUE|FALSE|TRUE|FALSE`.
+
+
+## --radiolist
+
+Create a radio button list. This is similar to `--checklist`, but you can only select one item at a time. The selected item's label will be returned.
+
+For example:
+creating a list of fruits with `--radiolist="Apple|Banana|Cherry|Orange"` and picking _Cherry_ will return `Cherry`.
+
+
+## --dropdown
+
+Create a drop-down menu. It's the same as `--radiolist` but with a drop-down menu button.
+
+
+## --html
+
+Use `--html=FILE` to view an HTML file. The HTML support is very limited.
+You can use it as a document viewer, i.e. for manuals or license texts.
+
+
+## --text-info
+
+To do.
+
+
+## --notification
+
+Show up a notification message. This requires libnotify.
+
+Example: `fltk-dialog --notification --title="Error" --text="Something weird happened!"`
+
+
+## --font
+
+A font selection dialog. The selected font and font size, separated by a pipe (`|`), will be returned.
+An example output would be: `sans bold italic|14`
+
