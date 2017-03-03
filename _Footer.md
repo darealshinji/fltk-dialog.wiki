@@ -1,5 +1,5 @@
 ```
-This documentation is released under the MIT License (MIT)
+This manual/documentation is released under the MIT License (MIT)
 
 Copyright (c) 2017  djcj <djcj@gmx.de>
 
