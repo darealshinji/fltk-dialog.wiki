@@ -1,3 +1,3 @@
-[--message](#--message)
-[--warning](#--warning)
-[--question](#--question)
+* [--message](#--message)
+* [--warning](#--warning)
+* [--question](#--question)
