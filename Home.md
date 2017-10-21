@@ -102,15 +102,7 @@ esac
 ## --dnd
 
 A drag & drop window. You can drag files/directories/symbolic links, hypertext links and selected text into it.
-The filenames, links or text will be printed on the shell. File paths are printed as URIs. Return code is always 0.
-Here's an example that will convert URIs (file:///path/to/the%20file.txt) into regular filenames (/path/to/the file.txt):
-``` bash
-for f in $(fltk-dialog --dnd) ; do
-  # replace percent-escaped characters and
-  # remove preceeding "file://"
-  printf "%b\n" "${f//%/\\x}" | sed 's|^file://||'
-done
-```
+The filenames, links or text will be printed on the shell. Return code is always 0.
 
 
 ## --file / --directory
