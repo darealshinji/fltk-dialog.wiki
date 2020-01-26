@@ -114,6 +114,8 @@ which may look and integrate better into your desktop environment.
 If fltk-dialog can't start the native dialog, it will fall back to FLTK's version.
 You can also try to explicitly run the Qt or GTK dialog by using `--native-qt`
 or `--native-gtk` instead of `--native`.
+The option `--classic` will select the "classic" FLTK file/directory selection widget,
+but some options may not work.
 
 Example:
 ``` bash
@@ -257,14 +259,80 @@ You can use it as a document viewer, i.e. for manuals or license texts.
 
 ## --text-info
 
-To do.
+Display text read from STDIN.
+Usage examples:
+``` bash
+# simply show the contents of a text file
+cat file.txt | fltk-dialog --text-info
+fltk-dialog --text-info < file.txt
+
+# show the output of the tar command extracting an archive
+# automatically scroll down with --auto-scroll
+tar xfv archive.tar.xz | fltk-dialog --text-info --auto-scroll
+
+# display a license text and use --checkbox; OK button will be activated
+# only if the user selects the checkbox
+fltk-dialog --text-info --checkbox="I read this license and agree with its conditions" < LICENSE
+```
 
 
 ## --notification
 
-Show up a notification message. This requires libnotify.
+Show up a notification message. Icon and timeout can be specified too.
 
-Example: `fltk-dialog --notification --title="Error" --text="Something weird happened!"`
+Example:
+``` bash
+fltk-dialog --notification \
+  --title="Error" \
+  --text="Something weird happened!" \
+  --icon=icon.png \
+  --timeout=3
+```
+
+With `--libnotify` you can use libnotify to display the message. Usage is the same but
+the timeout value might be ignored on some desktop environments.
+
+
+## --indicator
+
+Shows an indicator as a small tile in the corner of the desktop.
+An icon can be set with `--icon=ICON`, the command to be executed when clicking on the tile
+must be given with `--indicator=COMMAND` (use shell scripts for complex commands).
+A tooltip message can be set with `--text`.
+Use `--auto-close` to remove the indicator icon when the command was run.
+Left click on the tile will execute the command, right click allows to move the tile and middle mouse closes it.
+
+Tip: can be combined with `--skip-taskbar` and `--always-on-top`
+
+Example using the global Firefox icon:
+``` bash
+fltk-dialog --indicator="echo 'Hello World'" \
+  --text="Click me!" \
+  --icon=firefox \
+  --auto-close \
+  --skip-taskbar \
+  --always-on-top
+```
+
+The legacy Xlib "minimize to tray" method is basically no longer supported on most DE's (or very broken/buggy),
+which is the reason why I have removed it and replaced with the small tile windows.
+In order to get a real tray icon you must use `--native`, `--native-gtk` or `--native-qt`.
+
+You can change the icon or close the indicator using commands given with pipes.
+`icon:NEWICON` will change the icon, `run` will run the command and `quit` will close the tray/tile.
+
+Example:
+``` bash
+# setup pipe
+pipe=$(mktemp -u)
+mkfifo $pipe
+exec 3<> $pipe
+
+fltk-dialog --indicator="echo Hello" --listen <&3 &
+echo "icon:firefox" >&3
+echo "run" >&3
+echo "quit" >&3
+```
 
 
 ## --font
