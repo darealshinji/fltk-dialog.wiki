@@ -112,7 +112,7 @@ The full path of the selected file/directoy will be printed on the shell.
 With `--file --native` or `--directory --native` you can also choose the system's native selection dialog,
 which may look and integrate better into your desktop environment.
 If fltk-dialog can't start the native dialog, it will fall back to FLTK's version.
-You can also try to explicitly run the Qt5, Qt4 or GTK dialog by using `--native-qt5`, `--native-qt4`
+You can also try to explicitly run the Qt or GTK dialog by using `--native-qt`
 or `--native-gtk` instead of `--native`.
 
 Example:
@@ -147,23 +147,56 @@ fi
 ## --password
 
 Same as `--entry`, but instead of the entered characters only dots will be visible.
-Use this wisely. It's better to use `gksudo` or `kdesudo` if you need a graphical sudo password entering form.
+Use this wisely! It's better to use `gksudo` or `kdesudo` if you need a graphical sudo password entering form.
 
 
 ## --progress
 
-To do.
+Shows a progress bar. Information on the progress is taken from STDIN. Lines beginning with a `#` will change the text, lines beginning with a number will change the progress.
+
+Example:
+``` bash
+(echo 40; sleep 1; \
+ echo 80; sleep 1; \
+ echo 99; sleep 1; \
+ echo '#Done' && \
+ echo '100') | fltk-dialog --progress
+```
+
+If you cannot or don't want to display the exact progress you can use a "pulsating" widget with `--progress --pulsate`. A pulsating progress bar can be stopped with the line `STOP`.
+
+Example:
+``` bash
+(echo '#Work in progress... '; \
+ sleep 4; \
+ echo '#Work in progress... done.'; \
+ echo 'STOP') | fltk-dialog --progress --pulsate
+```
 
 
-## --calendar
+## --calendar / --date
 
-Displays a calendar form and returns the selected date.
+Displays a calendar or a more simplistic dialog for date selection and returns the selected date.
 The default format for the returned date is Y-M-D.
 
+You can use `--format=FORMAT` to set the output using glibc date formats.
+Interpreted sequences for FORMAT are (using the date 2006-01-08):
+```
+%%: literal %
+%-d, %d: day [8, 08]
+%-m, %m: month [1, 01]
+%y, %Y: year [06, 2006]
+%-j, %j: day of the year [8, 008]
+%A, %a: weekday name [Sunday, Sun]
+%-V, %V: ISO 8601 week number [1, 01]
+%B, %b: month name [January, Jan]
+%u: day of the week, Monday being 1 [7]
+```
 
-## --date
-
-A simple dialog to select a date. Default format for the returned date is Y-M-D.
+Example:
+``` bash
+fltk-dialog --calendar --format="Week %-V, %A, %B %-d, %Y"
+```
 
 
 ## --color
