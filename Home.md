@@ -173,6 +173,17 @@ Example:
  echo 'STOP') | fltk-dialog --progress --pulsate
 ```
 
+You can also display two progress bars using the command `--multi=[NUMBER]`.
+The main bar, showing the overall progress, will reach 100% if the other bar has
+reached 100% after NUMBER iterations.
+Example:
+``` bash
+(echo '#1/3'; echo 40; sleep 1; echo 80; sleep 1; echo 100; sleep 1; \
+ echo '#2/3'; echo 40; sleep 1; echo 80; sleep 1; echo 100; sleep 1; \
+ echo '#3/3'; echo 40; sleep 1; echo 80; sleep 1; echo '#Done.'; echo 100) | \
+fltk-dialog --progress --multi=3
+```
+
 
 ## --calendar / --date
 
@@ -212,6 +223,8 @@ As an example, here is the output when selecting _blue_:
 
 This will display a horizontal slider with a default range of 0-100.
 On "OK" the selected value will be returned.
+You can set the range an the step. The options `--min-value=3 --max-value=17 --step=0.2` for
+example will display a scale from 3 to 17 in 0.2 steps.
 
 
 ## --checklist
